@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="meta.subjects.title">Дисциплины · Damir Kaiyrzhanov</title>
+  <meta name="description" data-i18n-attr="content:meta.subjects.desc" content="Пройденные и текущие дисциплины по семестрам 1–5.">
+  <meta name="author" content="Damir Kaiyrzhanov">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/nav.js" defer></script>
+  <script src="js/animations.js" defer></script>
+</head>
+<body data-page="subjects">
+  <a class="skip-link" href="#main" data-i18n="skip">Перейти к содержимому</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">DK</span><span class="brand-name">Damir Kaiyrzhanov</span></a>
+      <div class="lang-switch" role="group" data-i18n-attr="aria-label:lang.label" aria-label="Язык сайта">
+        <button type="button" class="lang-btn" data-lang="kk" lang="kk" aria-pressed="false">KZ</button>
+        <button type="button" class="lang-btn" data-lang="ru" lang="ru" aria-pressed="true">RU</button>
+        <button type="button" class="lang-btn" data-lang="en" lang="en" aria-pressed="false">EN</button>
+      </div>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" data-i18n-attr="aria-label:nav.toggle" aria-label="Открыть меню">
+        <span class="bar" aria-hidden="true"></span><span class="bar" aria-hidden="true"></span><span class="bar" aria-hidden="true"></span>
+      </button>
+      <nav id="site-nav" class="site-nav" data-i18n-attr="aria-label:nav.label" aria-label="Основное меню">
+        <ul>
+        <li><a href="index.html" data-i18n="nav.home">Главная</a></li>
+        <li><a href="education.html" data-i18n="nav.education">Образование</a></li>
+        <li><a href="subjects.html" data-i18n="nav.subjects" aria-current="page">Дисциплины</a></li>
+        <li><a href="activities.html" data-i18n="nav.activities">Активности</a></li>
+        <li><a href="projects.html" data-i18n="nav.projects">Проекты</a></li>
+        <li><a href="plans.html" data-i18n="nav.plans">Планы</a></li>
+        <li><a href="contact.html" data-i18n="nav.contact">Контакты</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="container" tabindex="-1">
+    <h1 data-i18n="sub.title">Дисциплины</h1>
+    <p class="lead" data-i18n="sub.intro">Предметы по учебному плану программы «Информационные системы», семестры 1–5. Оценки не публикуются.</p>
+    <div class="grid grid-2">
+      <section class="card semester reveal" aria-labelledby="sem1">
+        <h2 id="sem1"><span data-i18n="sub.s1">1-й семестр</span> <span class="badge" data-i18n="sub.done">пройдено</span></h2>
+        <ul class="subject-list">
+          <li>
+            <h3><span data-i18n="sub.pp1.name">Принципы программирования 1</span></h3>
+            <p data-i18n="sub.pp1.desc">Основы программирования: переменные, условия, циклы, функции.</p>
+          </li>
+          <li>
+            <h3><span data-i18n="sub.calc1.name">Математический анализ 1</span></h3>
+            <p data-i18n="sub.calc1.desc">Пределы, производные и их применение.</p>
+          </li>
+          <li>
+            <h3><span data-i18n="sub.eng1.name">Иностранный язык (английский)</span></h3>
+            <p data-i18n="sub.eng1.desc">Академический английский: чтение, письмо и разговорная речь.</p>
+          </li>
+          <li>
+            <h3><span data-i18n="sub.hist.name">История Казахстана</span></h3>
+            <p data-i18n="sub.hist.desc">История Казахстана с древних времён до наших дней.</p>
+          </li>
+          <li>
+            <h3><span data-i18n="sub.linalg.name">Линейная алгебра для инженеров</span></h3>
+            <p data-i18n="sub.linalg.desc">Матрицы, определители, системы линейных уравнений и векторы.</p>
+          </li>
+          <li>
+            <h3><span data-i18n="sub.ict.name">Информационно-коммуникационные технологии</span></h3>
+            <p data-i18n="sub.ict.desc">Компьютеры, сети, офисные и облачные инструменты.</p>
+          </li>
+        </ul>
+      </section>
+      <section class="card semester reveal" aria-labelledby="sem2">
+        <h2 id="sem2"><span data-i18n="sub.s2">2-й семестр</span> <span class="badge" data-i18n="sub.done">пройдено</span></h2>
+        <ul class="subject-list">
+          <li>
+            <h3><span data-i18n="sub.pp2.name">Принципы программирования 2</span></h3>
+            <p data-i18n="sub.pp2.desc">Структуры данных, работа с файлами, основы ООП и небольшие проекты.</p>
+          </li>
+          <li>
+            <h3><span data-i18n="sub.calc2.name">Математический анализ 2</span></h3>
+            <p data-i18n="sub.calc2.desc">Интегралы, ряды и функции нескольких переменных.</p>
+          </li>
+          <li>
+            <h3><span data-i18n="sub.eng2.name">Иностранный язык (английский)</span></h3>
+            <p data-i18n="sub.eng2.desc">Следующий уровень курса английского языка.</p>
+          </li>
+          <li>
+            <h3><span data-i18n="sub.socpol.name">Модуль социально-политических знаний</span></h3>
+            <p data-i18n="sub.socpol.desc">Политология, социология, культурология и психология.</p>
+          </li>
+          <li>
+            <h3><span data-i18n="sub.discrete.name">Дискретные структуры</span></h3>
+            <p data-i18n="sub.discrete.desc">Логика, множества, комбинаторика и графы для информатики.</p>
+          </li>
+        </ul>
+      </section>
+      <section class="card semester reveal" aria-labelledby="sem3">
+        <h2 id="sem3"><span data-i18n="sub.s3">3-й семестр</span> <span class="badge" data-i18n="sub.done">пройдено</span></h2>
+        <ul class="subject-list">
+          <li>
+            <h3><span data-i18n="sub.stats.name">Статистика</span></h3>
+            <p data-i18n="sub.stats.desc">Описательная статистика, вероятность и проверка гипотез.</p>
+          </li>
+          <li>
+            <h3><span data-i18n="sub.db.name">Базы данных</span></h3>
+            <p data-i18n="sub.db.desc">Реляционная модель, SQL, проектирование и нормализация баз данных.</p>
+          </li>
+          <li>
+            <h3><span data-i18n="sub.ads.name">Алгоритмы и структуры данных</span></h3>
+            <p data-i18n="sub.ads.desc">Сортировка, поиск, деревья, графы и оценка сложности.</p>
+          </li>
+          <li>
+            <h3><span data-i18n="sub.arch.name">Архитектура компьютеров</span></h3>
+            <p data-i18n="sub.arch.desc">Устройство процессора и памяти, представление данных, основы ассемблера.</p>
+          </li>
+          <li>
+            <h3><span data-i18n="sub.lang1.name">Казахский (русский) язык</span></h3>
+            <p data-i18n="sub.lang1.desc">Деловая и профессиональная речь.</p>
+          </li>
+          <li>
+            <h3><span data-i18n="sub.pe1.name">Физическая культура</span></h3>
+            <p data-i18n="sub.pe1.desc">Регулярные занятия спортом.</p>
+          </li>
+        </ul>
+      </section>
+      <section class="card semester reveal" aria-labelledby="sem4">
+        <h2 id="sem4"><span data-i18n="sub.s4">4-й семестр</span> <span class="badge" data-i18n="sub.done">пройдено</span></h2>
+        <ul class="subject-list">
+          <li>
+            <h3><span data-i18n="sub.web.name">Веб-разработка</span></h3>
+            <p data-i18n="sub.web.desc">Фронтенд и бэкенд веб-разработка, в том числе Django.</p>
+          </li>
+          <li>
+            <h3><span data-i18n="sub.net.name">IT-инфраструктура и компьютерные сети</span></h3>
+            <p data-i18n="sub.net.desc">Сетевые модели, TCP/IP, маршрутизация и серверная инфраструктура.</p>
+          </li>
+          <li>
+            <h3><span data-i18n="sub.oop.name">Объектно-ориентированное программирование и проектирование</span></h3>
+            <p data-i18n="sub.oop.desc">Классы, наследование, полиморфизм, принципы SOLID и паттерны проектирования.</p>
+          </li>
+          <li>
+            <h3><span data-i18n="sub.lang2.name">Казахский (русский) язык</span></h3>
+            <p data-i18n="sub.lang2.desc">Следующий уровень курса.</p>
+          </li>
+          <li>
+            <h3><span data-i18n="sub.pe2.name">Физическая культура</span></h3>
+            <p data-i18n="sub.pe2.desc">Регулярные занятия спортом.</p>
+          </li>
+          <li>
+            <h3><span data-i18n="sub.innov.name">Инновационная экосистема</span> <span class="tag" data-i18n="sub.elective">электив</span></h3>
+            <p data-i18n="sub.innov.desc">Как устроены стартапы и инновации и как их поддерживают.</p>
+          </li>
+        </ul>
+      </section>
+      <section class="card semester reveal" aria-labelledby="sem5">
+        <h2 id="sem5"><span data-i18n="sub.s5">5-й семестр</span> <span class="badge badge-now" data-i18n="sub.now">изучаю сейчас</span></h2>
+        <ul class="subject-list">
+          <li>
+            <h3><span data-i18n="sub.se.name">Программная инженерия</span></h3>
+            <p data-i18n="sub.se.desc">Жизненный цикл ПО: требования, проектирование, тестирование, Agile.</p>
+          </li>
+          <li>
+            <h3><span data-i18n="sub.bus.name">Основы бизнеса для информационных систем</span></h3>
+            <p data-i18n="sub.bus.desc">Основы бизнеса, финансов и менеджмента для специалиста по ИС.</p>
+          </li>
+          <li>
+            <h3><span data-i18n="sub.bis.name">Основы информационных систем</span></h3>
+            <p data-i18n="sub.bis.desc">Что такое информационная система, её компоненты и роль в организации.</p>
+          </li>
+          <li>
+            <h3><span data-i18n="sub.cyber.name">Основы кибербезопасности</span></h3>
+            <p data-i18n="sub.cyber.desc">Угрозы, криптография, защита сетей и безопасная разработка.</p>
+          </li>
+          <li>
+            <h3><span data-i18n="sub.ea.name">Архитектура предприятия</span> <span class="tag" data-i18n="sub.elective">электив</span></h3>
+            <p data-i18n="sub.ea.desc">Как связать бизнес-процессы, данные и ИТ-системы предприятия.</p>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Damir Kaiyrzhanov · <a href="contact.html#privacy" data-i18n="footer.privacy">Конфиденциальность</a> · <a href="https://github.com/DamirKaj/tsis01-personal-site" target="_blank" rel="noopener noreferrer" data-i18n="footer.source">Исходный код</a></p>
+      <p class="muted" data-i18n="footer.ai">Сайт сделан с помощью AI-ассистента (Claude) и проверен автором.</p>
+    </div>
+  </footer>
+</body>
+</html>
