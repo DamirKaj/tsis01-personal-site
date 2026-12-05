@@ -43,7 +43,7 @@ Status: ✅ done · ✏️ draft · ⬜ not started. Source and owner are given 
 | C-05 | 28 subjects of semesters 1–5 + descriptions | Subjects | KBTU curriculum; descriptions written by me | Me | Own | ⬜ | ✏️ | ✏️ |
 | C-06 | Building head, student council | Activities | Me | Me | Own | ⬜ | ✏️ | ⬜ |
 | C-07 | Hobbies: video games, healthy cooking | Activities | Me | Me | Own | ⬜ | ✏️ | ⬜ |
-| C-08 | Project cards: Pharmacy_IS, book_catalog_project, Qazaqsha | Projects | github.com/DamirKaj | Me | Repository licences [check] | ⬜ | ⬜ | ⬜ |
+| C-08 | Project cards: Pharmacy_IS (team project, my part: multiple search), Qazaqsha (team project, translator). book_catalog_project dropped: I could not describe it accurately | Projects | github.com/DamirKaj | Me + teammates (not named) | Repository licences [check] | ✅ | ✅ | ✅ |
 | C-09 | Plans: job/internship, student council, English B2 | Plans | Me | Me | Own | ⬜ | ✏️ | ⬜ |
 | C-10 | Contact details + privacy statement | Contact | Me | Me | Own | ⬜ | ✏️ | ⬜ |
 | C-11 | Form validation messages | Contact | Me | Me | Own | ⬜ | ⬜ | ⬜ |

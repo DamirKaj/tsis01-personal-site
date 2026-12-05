@@ -16,7 +16,7 @@ Personal website of a 3rd-year KBTU student (Information Systems), built for **S
 | Education | `education.html` | KBTU, programme 6B06101 Information Systems, School No. 64 (Aralsk) |
 | Subjects | `subjects.html` | 28 subjects, semesters 1–5, short descriptions, no grades |
 | Activities | `activities.html` | Head of dormitory building 1, student council, hobbies, skills |
-| Projects | `projects.html` | Pharmacy_IS, book_catalog_project, Qazaqsha (GitHub links) |
+| Projects | `projects.html` | Pharmacy_IS, Qazaqsha (team course projects, GitHub links) |
 | Plans | `plans.html` | Career, community and language goals |
 | Contact | `contact.html` | Email, Telegram, GitHub, validated form (mailto), privacy statement |
 | 404 | `404.html` | Not-found page |

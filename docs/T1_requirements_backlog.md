@@ -27,7 +27,7 @@ A small multilingual (Kazakh / Russian / English) static website that briefly an
 - Education: KBTU, major, year of study; previous school (Secondary School No. 64, Aralsk).
 - Completed and current subjects by semester (1–5) with short descriptions.
 - Hobbies, achievements, extracurricular activities.
-- Projects (Pharmacy_IS, book_catalog_project, Qazaqsha) linked to github.com/DamirKaj when the repositories are public and safe.
+- Projects (Pharmacy_IS, Qazaqsha) linked to github.com/DamirKaj when the repositories are public and safe.
 - Future plans (career, study, languages).
 - Contact information and a short privacy statement.
 - Three languages: Kazakh, Russian, English; desktop and mobile.
