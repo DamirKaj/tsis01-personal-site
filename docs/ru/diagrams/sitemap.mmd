@@ -1,0 +1,11 @@
+flowchart TD
+    H["index.html<br/>Главная / Home / Басты бет"]
+    H --> E["education.html<br/>Образование"]
+    H --> S["subjects.html<br/>Дисциплины (сем. 1–5)"]
+    H --> A["activities.html<br/>Активности, достижения, хобби"]
+    H --> P["projects.html<br/>Проекты"]
+    H --> F["plans.html<br/>Планы"]
+    H --> C["contact.html<br/>Контакты + Privacy"]
+    X["404.html<br/>Страница не найдена"] -.-> H
+    L(("Переключатель KZ / RU / EN<br/>в шапке каждой страницы"))
+    L -.-> H & E & S & A & P & F & C & X

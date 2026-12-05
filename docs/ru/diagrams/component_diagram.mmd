@@ -1,0 +1,38 @@
+flowchart LR
+    subgraph Browser["Браузер посетителя"]
+        subgraph Pages["HTML-страницы (разметка, ключи data-i18n)"]
+            idx[index.html]
+            edu[education.html]
+            sub[subjects.html]
+            act[activities.html]
+            prj[projects.html]
+            pln[plans.html]
+            con[contact.html]
+            nf[404.html]
+        end
+        subgraph JS["js/"]
+            i18n["i18n.js<br/>загрузка словаря, setLanguage(), applyTranslations()"]
+            nav["nav.js<br/>меню-гамбургер, активный пункт"]
+            form["contact-form.js<br/>валидация, mailto"]
+            anim["animations.js<br/>IntersectionObserver (опц.)"]
+        end
+        css["css/styles.css<br/>CSS-переменные, mobile-first"]
+        store[("localStorage<br/>lang")]
+    end
+    subgraph Host["InfinityFree (статический хостинг, HTTPS)"]
+        langs["lang/kk.json · ru.json · en.json"]
+        assets["img/ · icons/ · fonts"]
+        ht[".htaccess<br/>редирект на HTTPS, 404, UTF-8"]
+    end
+    gh["GitHub (внешние ссылки на проекты)"]
+    mail["Почтовый клиент посетителя (mailto:)"]
+
+    Pages --> css
+    Pages --> i18n & nav
+    con --> form
+    i18n --> store
+    i18n --> langs
+    form --> i18n
+    form --> mail
+    prj --> gh
+    Pages --> assets

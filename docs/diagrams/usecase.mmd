@@ -1,0 +1,16 @@
+flowchart LR
+    V(["Visitor"])
+    T(["Teacher / recruiter"])
+    O(["Site owner"])
+    subgraph Site["Personal website"]
+        UC1(["UC-01 Switch language"])
+        UC2(["UC-02 View education and subjects"])
+        UC3(["UC-03 View activities and plans"])
+        UC4(["UC-04 Open a project on GitHub"])
+        UC5(["UC-05 Send a message via the form"])
+        UC6(["UC-06 Update content (JSON) and deploy"])
+    end
+    V --- UC1 & UC2 & UC3 & UC4 & UC5
+    T --- UC2 & UC4
+    O --- UC6
+    UC5 -.include.-> UC7(["Validate input"])

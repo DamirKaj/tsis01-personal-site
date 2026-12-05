@@ -1,0 +1,26 @@
+sequenceDiagram
+    autonumber
+    actor V as Visitor
+    participant B as Browser (page.html)
+    participant I as i18n.js
+    participant LS as localStorage
+    participant J as lang/kk.json (InfinityFree)
+
+    V->>B: Opens a page
+    B->>I: DOMContentLoaded → init()
+    I->>I: lang = ?lang= from URL OR localStorage OR navigator.language OR "ru"
+    I->>LS: getItem("lang")
+    LS-->>I: "en" / null
+    I->>J: fetch("lang/{lang}.json")
+    J-->>I: key → text dictionary
+    I->>B: replace textContent of [data-i18n], title, meta, alt, html lang
+    V->>B: Clicks "KZ"
+    B->>I: setLanguage("kk")
+    I->>LS: setItem("lang", "kk")
+    I->>J: fetch("lang/kk.json")
+    alt file loaded
+        J-->>I: dictionary
+        I->>B: re-render texts, html lang="kk", update ?lang=kk
+    else network error / missing key
+        I->>B: keep current language, show default (RU) text
+    end

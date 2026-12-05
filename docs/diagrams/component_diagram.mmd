@@ -1,0 +1,40 @@
+flowchart LR
+    subgraph Browser["Visitor's browser"]
+        subgraph Pages["HTML pages (markup, data-i18n keys)"]
+            idx[index.html]
+            edu[education.html]
+            sub[subjects.html]
+            act[activities.html]
+            prj[projects.html]
+            pln[plans.html]
+            con[contact.html]
+            nf[404.html]
+        end
+        subgraph JS["js/"]
+            i18n["i18n.js<br/>load dictionary, setLanguage(), applyTranslations()"]
+            nav["nav.js<br/>hamburger menu, active item"]
+            form["contact-form.js<br/>validation, mailto"]
+            anim["animations.js<br/>IntersectionObserver (optional)"]
+        end
+        css["css/styles.css<br/>CSS variables, mobile-first"]
+        store[("localStorage<br/>lang")]
+    end
+    subgraph Host["InfinityFree (static hosting, HTTPS)"]
+        langs["lang/kk.json · ru.json · en.json"]
+        assets["img/ · icons/ · fonts"]
+        ht[".htaccess<br/>HTTPS redirect, 404, UTF-8"]
+    end
+    gh["GitHub (external project links)"]
+    mail["Visitor's mail client (mailto:)"]
+    tg["Telegram t.me/xRemi1"]
+
+    Pages --> css
+    Pages --> i18n & nav
+    con --> form
+    con --> tg
+    i18n --> store
+    i18n --> langs
+    form --> i18n
+    form --> mail
+    prj --> gh
+    Pages --> assets

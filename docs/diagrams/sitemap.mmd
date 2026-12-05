@@ -1,0 +1,11 @@
+flowchart TD
+    H["index.html<br/>Home"]
+    H --> E["education.html<br/>Education"]
+    H --> S["subjects.html<br/>Subjects (sem. 1–5)"]
+    H --> A["activities.html<br/>Activities, achievements, hobbies"]
+    H --> P["projects.html<br/>Projects"]
+    H --> F["plans.html<br/>Plans"]
+    H --> C["contact.html<br/>Contact + Privacy"]
+    X["404.html<br/>Not found"] -.-> H
+    L(("KZ / RU / EN switcher<br/>in the header of every page"))
+    L -.-> H & E & S & A & P & F & C & X
