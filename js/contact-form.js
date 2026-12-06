@@ -6,7 +6,7 @@
   var RULES = {
     "cf-name": function (v) { return v.length >= 2 && v.length <= 60 ? null : "con.err.name"; },
     "cf-email": function (v) { return EMAIL_RE.test(v) && v.length <= 120 ? null : "con.err.email"; },
-    "cf-message": function (v) { return v.length >= 10 && v.length <= 1000 ? null : "con.err.message"; }
+    "cf-message": function (v) { return v.length >= 10 && v.length <= 500 ? null : "con.err.message"; }
   };
 
   function tr(key) { return window.I18N ? window.I18N.t(key) : key; }

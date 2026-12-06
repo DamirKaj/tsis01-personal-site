@@ -19,6 +19,9 @@
         toggle.focus();
       }
     });
-    window.matchMedia("(min-width: 900px)").addEventListener("change", function () { setOpen(false); });
+    var mq = window.matchMedia("(min-width: 900px)");
+    var close = function () { setOpen(false); };
+    if (mq.addEventListener) mq.addEventListener("change", close);
+    else mq.addListener(close); // Safari < 14
   });
 })();
