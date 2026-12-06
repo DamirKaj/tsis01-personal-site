@@ -33,7 +33,7 @@ for p in pages:
             fails.append(f"{p.name}: unknown key {key}")
     # T-S4: internal links resolve
     for href in re.findall(r'href="([^"#?]+\.html)', html):
-        if not (ROOT / href).exists():
+        if not (ROOT / href.lstrip("/")).exists():
             fails.append(f"{p.name}: broken link {href}")
     # T-S5: images have alt
     for img in re.findall(r"<img\b[^>]*>", html):
@@ -48,6 +48,22 @@ for p in pages:
     for a in re.findall(r'<a [^>]*target="_blank"[^>]*>', html):
         if "noopener" not in a:
             fails.append(f"{p.name}: target=_blank without noopener")
+# T-S9: shared header/footer identical on all pages; exactly one aria-current pointing to itself
+def chrome(html):
+    parts = re.findall(r"<header.*?</header>|<footer.*?</footer>", html, re.S)
+    return re.sub(r' aria-current="page"', "", "".join(parts))
+ref = None
+for p in pages:
+    html = p.read_text(encoding="utf-8")
+    c = chrome(html)
+    ref = ref or c
+    if c != ref:
+        fails.append(f"{p.name}: header/footer differ from other pages")
+    cur = re.findall(r'<a href="([^"]+)"[^>]*aria-current="page"', html)
+    if p.name == "404.html":
+        if cur: fails.append("404.html: should not mark a current page")
+    elif cur != [p.name]:
+        fails.append(f"{p.name}: aria-current {cur}")
 # T-S8: no secrets / private data patterns in the repo
 for f in ROOT.rglob("*"):
     if f.is_file() and f.suffix in {".html", ".js", ".json", ".css", ".md"} and "tests" not in f.parts:
