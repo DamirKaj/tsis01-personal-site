@@ -47,7 +47,7 @@ p { margin: 0 0 1em; }
 .header-inner { display: flex; align-items: center; gap: .75rem; min-height: 64px; flex-wrap: wrap; }
 .brand { display: flex; align-items: center; gap: .6rem; text-decoration: none; color: var(--text); font-weight: 700; margin-right: auto; }
 .brand-mark { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: var(--accent); color: var(--on-accent); font-size: .9rem; letter-spacing: .03em; }
-.brand-name { display: none; }
+.brand-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .lang-switch { display: flex; border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
 .lang-btn { font: inherit; font-size: .85rem; font-weight: 600; padding: .35rem .7rem; min-width: 44px; min-height: 36px; border: 0; background: transparent; color: var(--muted); cursor: pointer; }
 .lang-btn[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
@@ -66,7 +66,7 @@ p { margin: 0 0 1em; }
 .site-nav a[aria-current="page"] { color: var(--accent); font-weight: 700; }
 
 @media (min-width: 900px) {
-  .brand-name { display: inline; }
+  .brand-name { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
   .nav-toggle { display: none; }
   .header-inner { flex-wrap: nowrap; }
   .site-nav, .js .site-nav { display: block; width: auto; order: 2; }
