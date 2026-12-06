@@ -5,7 +5,7 @@ Personal website of a 3rd-year KBTU student (Information Systems), built for **S
 - **Languages:** Kazakh (`kk`), Russian (`ru`), English (`en`)
 - **Stack:** static HTML5 + CSS3 + vanilla JavaScript, no framework, no build step, no back end
 - **Hosting:** InfinityFree (free subdomain, HTTPS)
-- **Live URL:** _to be added after deployment_
+- **Live URL:** https://damir.infy.click/
 - **AI assistant:** Claude (Claude Code, model Claude Opus 5.5)
 
 ## Pages

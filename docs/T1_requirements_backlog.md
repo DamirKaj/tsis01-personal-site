@@ -1,8 +1,8 @@
 # T1. Requirements Baseline and Agile Plan
 
 **Project:** Personal portfolio website of a KBTU student (TSIS #01, Software Engineering)
-**Author:** Damir Kaiyrzhanov · **Version:** 0.2 (draft for Checkpoint #01) · **Date:** 05.12.2026
-**Status:** awaiting teacher approval
+**Author:** Damir Kaiyrzhanov · **Version:** 1.0 · **Date:** 05.12.2026
+**Status:** baseline used for implementation
 
 ---
 
@@ -76,7 +76,7 @@ A small multilingual (Kazakh / Russian / English) static website that briefly an
 | FR-04 | The Education page shows KBTU, the major (6B06101 Information Systems), current year/semester and the previous school (Secondary School No. 64, Aralsk). | Must |
 | FR-05 | The Subjects page lists completed and current subjects grouped by semesters 1–5, each with a short description (no grades). | Must |
 | FR-06 | The Activities page describes my role as head of dormitory building 1 (since January 2026), dormitory student council membership and hobbies (video games, cooking healthy recipes). | Must |
-| FR-07 | The Projects page shows project cards (name, description, tech stack, GitHub link if public). | Must |
+| FR-07 | The Projects page shows project cards (name, description, my role) and a link to my GitHub profile; private repositories are marked as private instead of linked. | Must |
 | FR-08 | The Plans page describes career, study and language goals. | Must |
 | FR-09 | The Contact page provides a safe contact method (contact email, Telegram, GitHub) and a short privacy statement. | Must |
 | FR-10 | A contact form (name, email, message) validates input on the client side, shows clear error messages in the current language and opens the visitor's mail client (mailto); no data is stored. | Should |
@@ -109,8 +109,8 @@ A small multilingual (Kazakh / Russian / English) static website that briefly an
 **US-03 — View subjects.** As a recruiter, I want to see which subjects were completed so that I can judge the knowledge base. *(FR-05)*
 - **AC-04:** *Given* I open the Subjects page, *When* I look through the list, *Then* subjects are grouped by semesters 1–5, each has a short description, and no grades are shown.
 
-**US-04 — Open projects.** As a recruiter, I want to open projects on GitHub so that I can see real code. *(FR-07)*
-- **AC-05:** *Given* I am on the Projects page, *When* I click "GitHub" on a card, *Then* the public repository opens in a new tab (`rel="noopener"`) and the link does not return 404.
+**US-04 — Open projects.** As a recruiter, I want to see my projects and open my GitHub profile so that I can judge my work. *(FR-07)*
+- **AC-05:** *Given* I am on the Projects page, *When* I click "My GitHub profile", *Then* my public GitHub profile opens in a new tab (`rel="noopener"`) and no link on the page returns 404. *(Changed on 06.12: the team repositories are private, so the cards say so instead of linking to a 404 page.)*
 
 **US-05 — Get in touch.** As a dormitory resident, I want to message the building head without knowing their phone number so that I can resolve a dormitory issue. *(FR-09, FR-10, NFR-04, NFR-05)*
 - **AC-06:** *Given* I am on the Contact page, *When* I submit the form with an empty field or an invalid email, *Then* I see an error message in the current language next to the field and the form is not sent.

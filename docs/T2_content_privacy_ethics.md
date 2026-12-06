@@ -1,6 +1,6 @@
 # T2. Content, Privacy and Ethics
 
-**Version:** 0.2 (draft for Checkpoint #01) · **Date:** 05.12.2026
+**Version:** 1.0 · **Date:** 05.12.2026
 
 ---
 
@@ -29,6 +29,7 @@
 | P-17 | Data or photos of roommates, council members, other students | Omitted | No written consent from these people |
 | P-18 | Career and study goals | Public | Required content (Plans) |
 | P-19 | Passwords, tokens, hosting credentials | Omitted | Never appear in code or in the report |
+| P-20 | Skills: Python, Java, Django, SQL, HTML, CSS, JavaScript, Git | Public | Confirmed by me on 05.12.2026 (after agentic review finding R-03) |
 
 ## 2. Content Inventory for Three Languages
 
@@ -36,19 +37,19 @@ Status: ✅ done · ✏️ draft · ⬜ not started. Source and owner are given 
 
 | ID | Item | Page | Source | Owner | Licence | KZ | RU | EN |
 |----|------|------|--------|-------|---------|----|----|----|
-| C-01 | Name, short introduction | Home | Me | Me | Own | ⬜ | ✏️ | ⬜ |
-| C-02 | Navigation, buttons, labels, `<title>`, meta description | All | Me (+ AI translation draft, reviewed) | Me | Own | ⬜ | ⬜ | ⬜ |
-| C-03 | Education: KBTU, programme, year | Education | Me; KBTU curriculum | Me | Facts | ⬜ | ✏️ | ⬜ |
-| C-04 | School No. 64, Aralsk | Education | Me | Me | Facts | ⬜ | ✏️ | ⬜ |
-| C-05 | 28 subjects of semesters 1–5 + descriptions | Subjects | KBTU curriculum; descriptions written by me | Me | Own | ⬜ | ✏️ | ✏️ |
-| C-06 | Building head, student council | Activities | Me | Me | Own | ⬜ | ✏️ | ⬜ |
-| C-07 | Hobbies: video games, healthy cooking | Activities | Me | Me | Own | ⬜ | ✏️ | ⬜ |
+| C-01 | Name, short introduction | Home | Me | Me | Own | ✅ | ✅ | ✅ |
+| C-02 | Navigation, buttons, labels, `<title>`, meta description | All | Me (+ AI translation draft, reviewed) | Me | Own | ✅ | ✅ | ✅ |
+| C-03 | Education: KBTU, programme, year | Education | Me; KBTU curriculum | Me | Facts | ✅ | ✅ | ✅ |
+| C-04 | School No. 64, Aralsk | Education | Me | Me | Facts | ✅ | ✅ | ✅ |
+| C-05 | 28 subjects of semesters 1–5 + descriptions | Subjects | KBTU curriculum; descriptions written by me | Me | Own | ✅ | ✅ | ✅ |
+| C-06 | Building head, student council | Activities | Me | Me | Own | ✅ | ✅ | ✅ |
+| C-07 | Hobbies: video games, healthy cooking | Activities | Me | Me | Own | ✅ | ✅ | ✅ |
 | C-08 | Project cards: Pharmacy_IS (team project, my part: multiple search), Qazaqsha (team project, translator). book_catalog_project dropped: I could not describe it accurately | Projects | github.com/DamirKaj | Me + teammates (not named) | Repository licences [check] | ✅ | ✅ | ✅ |
-| C-09 | Plans: job/internship, student council, English B2 | Plans | Me | Me | Own | ⬜ | ✏️ | ⬜ |
-| C-10 | Contact details + privacy statement | Contact | Me | Me | Own | ⬜ | ✏️ | ⬜ |
-| C-11 | Form validation messages | Contact | Me | Me | Own | ⬜ | ⬜ | ⬜ |
+| C-09 | Plans: job/internship, student council, English B2 | Plans | Me | Me | Own | ✅ | ✅ | ✅ |
+| C-10 | Contact details + privacy statement | Contact | Me | Me | Own | ✅ | ✅ | ✅ |
+| C-11 | Form validation messages | Contact | Me | Me | Own | ✅ | ✅ | ✅ |
 | C-12 | My photo (added at the end; initials until then) | Home | Me [photographer to confirm] | Me (photographer's consent) | Own | — | — | — |
-| C-13 | Image alt texts | All | Me | Me | Own | ⬜ | ⬜ | ⬜ |
+| C-13 | Image alt texts | All | Me | Me | Own | ✅ | ✅ | ✅ |
 | C-14 | Icons (GitHub, Telegram, email, menu) | All | Lucide / Simple Icons | Icon set authors | ISC / CC0 | — | — | — |
 | C-15 | Font with Cyrillic and Kazakh glyphs (e.g. Noto Sans / Inter) | All | Google Fonts | Font authors | SIL OFL 1.1 | — | — | — |
 | C-16 | KBTU logo | — | — | KBTU | Not used (no permission); text name only | — | — | — |

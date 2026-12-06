@@ -1,40 +1,40 @@
 # T6. Testing, Security and Quality
 
-**Version:** 0.1 · **Date:** 05.12.2026
+**Version:** 1.0 · **Dates:** 05.12.2026 (local), 06.12.2026 (deployed)
 Automated tests live in `tests/`: `check_static.py` (static checks) and `e2e_test.py` (16 browser tests with Playwright + Chrome). Screenshots: `docs/screenshots/` (desktop 1366 px and mobile 360 px, all three languages).
 
 ## 1. Test Environment
 
 | Item | Local run | Deployed run |
 |------|-----------|--------------|
-| Date | 05.12.2026 | *(after deployment)* |
-| Server | `python -m http.server 8000` | InfinityFree, HTTPS |
-| Browser | Google Chrome (headless, Playwright) | Chrome, Firefox, Edge, Safari iOS (manual) |
+| Date | 05.12–06.12.2026 | 06.12.2026 |
+| Server | `python -m http.server 8000` | InfinityFree, https://damir.infy.click/ |
+| Browser | Google Chrome (headless, Playwright) | Google Chrome via Playwright on my laptop (Windows) + manual checks |
 | Viewports | 360×740, 768×900, 1366×900 | Real phone + laptop |
 
 ## 2. Requirements Traceability
 
 | AC | Requirement(s) | Test(s) | Local result | Deployed result |
 |----|----------------|---------|--------------|-----------------|
-| AC-01 Switch to KZ changes texts, title, lang | FR-02, NFR-08 | TC-03, TC-04, TC-12 | PASS | |
-| AC-02 Language remembered | FR-03 | TC-05 | PASS | |
-| AC-03 Education content | FR-04, FR-11 | TC-02, TC-04, MT-01 | PASS | |
-| AC-04 Subjects by semester, no grades | FR-05 | TS-01, MT-01 | PASS | |
-| AC-05 GitHub links open safely | FR-07 | TC-13, TS-07, MT-03 | PASS | |
-| AC-06 Form errors in current language | FR-10 | TC-08 | PASS | |
-| AC-07 Valid form opens mail app | FR-10 | TC-09, MT-04 | PASS | |
-| AC-08 Privacy statement, no phone/address | FR-09, NFR-04 | TC-14, TS-08 | PASS | |
-| AC-09 360 px: no horizontal scroll, hamburger | FR-11, NFR-01 | TC-06 | PASS | |
-| AC-10 Keyboard focus visible and ordered | NFR-03 | TC-11 | PASS | |
-| AC-11 Images have alt | NFR-03 | TC-12, TS-05 | PASS | |
-| AC-12 Activities and plans content | FR-06, FR-08 | TC-04, MT-01 | PASS | |
-| — Pages load, no missing assets | DoD | TC-01, TS-04 | PASS | |
-| — 404 page | FR-12 | TC-15 | PASS | |
-| — Graceful failure of language files | NFR-05 | TC-16 | PASS | |
-| — XSS-safe output | NFR-05 | TC-10 | PASS | |
-| — 768/1366 px layouts | NFR-01 | TC-07 | PASS | |
-| — HTTPS + UTF-8 on host | NFR-05, NFR-08 | DT-01, DT-02 | — | |
-| — Lighthouse ≥ 90 a11y, ≥ 85 perf | NFR-03, NFR-06 | DT-03 | — | |
+| AC-01 Switch to KZ changes texts, title, lang | FR-02, NFR-08 | TC-03, TC-04, TC-12 | PASS | PASS |
+| AC-02 Language remembered | FR-03 | TC-05 | PASS | PASS |
+| AC-03 Education content | FR-04, FR-11 | TC-02, TC-04, MT-01 | PASS | PASS |
+| AC-04 Subjects by semester, no grades | FR-05 | TS-01, MT-01 | PASS | PASS |
+| AC-05 GitHub links open safely | FR-07 | TC-13, TS-07, MT-03 | PASS | PASS |
+| AC-06 Form errors in current language | FR-10 | TC-08 | PASS | PASS |
+| AC-07 Valid form opens mail app | FR-10 | TC-09, MT-04 | PASS | PASS |
+| AC-08 Privacy statement, no phone/address | FR-09, NFR-04 | TC-14, TS-08 | PASS | PASS |
+| AC-09 360 px: no horizontal scroll, hamburger | FR-11, NFR-01 | TC-06 | PASS | PASS |
+| AC-10 Keyboard focus visible and ordered | NFR-03 | TC-11 | PASS | PASS |
+| AC-11 Images have alt | NFR-03 | TC-12, TS-05 | PASS | PASS |
+| AC-12 Activities and plans content | FR-06, FR-08 | TC-04, MT-01 | PASS | PASS |
+| — Pages load, no missing assets | DoD | TC-01, TS-04 | PASS | PASS |
+| — 404 page | FR-12 | TC-15 | PASS | PASS |
+| — Graceful failure of language files | NFR-05 | TC-16 | PASS | PASS |
+| — XSS-safe output | NFR-05 | TC-10 | PASS | PASS |
+| — 768/1366 px layouts | NFR-01 | TC-07 | PASS | PASS |
+| — HTTPS + UTF-8 on host | NFR-05, NFR-08 | DT-01, DT-02 | — | PASS |
+| — Lighthouse ≥ 90 a11y, ≥ 85 perf | NFR-03, NFR-06 | DT-03 | PASS (100/100) | |
 
 ## 3. Test Catalogue
 
@@ -65,14 +65,14 @@ Automated tests live in `tests/`: `check_static.py` (static checks) and `e2e_tes
 
 | ID | Test | Result |
 |----|------|--------|
-| DT-01 | `http://` redirects to `https://`, padlock valid | |
-| DT-02 | Kazakh letters (ә ғ қ ң ө ұ ү һ і) render on the host | |
-| DT-03 | Lighthouse mobile: Accessibility, Performance, Best Practices | |
-| DT-04 | `python tests/e2e_test.py https://<subdomain>/` | |
-| MT-01 | User test with another person (task: "find Damir's school, switch to Kazakh, find how to get in touch") | |
-| MT-02 | Browser compatibility: Chrome, Firefox, Edge, Safari iOS | |
-| MT-03 | Click every GitHub/Telegram link on the live site | |
-| MT-04 | Send a real test message via the form | |
+| DT-01 | HTTPS: valid certificate (*.infy.click wildcard, ZeroSSL, valid to 02.02.2027); in Chrome `http://` ends on `https://` after the host's browser check; CSP header active (the browser blocked `eval`, see D-15) | PASS (06.12) |
+| DT-02 | Kazakh letters (ә ғ қ ң ө ұ ү һ і) render on the host; form errors shown in Kazakh | PASS (06.12, deployed screenshots) |
+| DT-03 | Lighthouse mobile (Kazakh version, all 8 pages): Performance 99–100, Accessibility 100, Best Practices 100, SEO 100 | PASS (local build, after D-14) |
+| DT-04 | `python tests/e2e_test.py https://damir.infy.click/` | 14/16 on first run → 16/16 after D-15 test fix |
+| MT-01 | User test with another person, Amina (task: "find Damir's school, switch to Kazakh, find how to get in touch"). Feedback: "I found everything, the site is convenient and fast, found it all in 10 seconds." | PASS (06.12) |
+| MT-02 | Laptop Chrome (Playwright, 16/16) and phone browser. On the phone the address opened over plain `http://` and showed "Not secure" (see L-02) | PASS with limitation |
+| MT-03 | Click every GitHub/Telegram link on the live site | FAIL → fixed (D-16) |
+| MT-04 | Send a real test message via the form | PASS (mail app opened with the message) |
 
 ## 4. Defects and Corrections
 
@@ -83,6 +83,11 @@ Automated tests live in `tests/`: `check_static.py` (static checks) and `e2e_tes
 | D-03 | Content review | AI-written project descriptions were guesses based on repository names | Replaced with real descriptions; book_catalog_project removed | Fixed |
 | D-04 | Design review | 404 page served from a sub-path would lose relative CSS/JS paths | `<base href="/">` in 404.html | Fixed |
 | D-05…D-13 | Agentic review (T7) | Dark-mode contrast, 404 skip link, long mailto URLs, Kazakh phrasing, missing CSP/HSTS, Safari matchMedia, link text | See T7 table | Fixed
+| D-14 | Lighthouse | On mobile the logo link had no accessible name (the name text was `display:none`) | Name text is visually hidden instead of removed | Fixed |
+| D-15 | DT-04 (deployed) | Live tests: our CSP blocked Playwright's `eval`, and the language JSON arrives ~0.3 s later than locally | Test browser uses `bypass_csp`; tests wait for the requested `lang` | Fixed (tests only) |
+| D-16 | MT-03 (manual, deployed) | GitHub links to Pharmacy_IS and Qazaqsha returned 404: they are private team repositories | Cards now say "private team repository"; one link to my public GitHub profile; AC-05 updated | Fixed |
+| L-02 | MT-02 (phone) | The HTTP→HTTPS redirect only happens after InfinityFree's JavaScript browser check, so a phone browser that opens `http://` from history or an in-app browser can stay on HTTP | Link and documents always use `https://damir.infy.click/` | Hosting limitation |
+| L-01 | curl on the host | InfinityFree answers non-browser clients with a JavaScript "browser check" page, so `curl` cannot see headers or the HTTP→HTTPS redirect | Checked in a real browser instead | Hosting limitation |
 
 ## 5. Security and Dependability Review
 
