@@ -174,3 +174,27 @@ body[data-page="contact"] main > h1:first-child {
   .js .reveal { opacity: 1; transform: none; transition: none; }
   .btn, .card-link, .nav-toggle .bar { transition: none; }
 }
+
+/* Full-page background (v1.2): the author's overgrown-campus image fills the whole viewport behind every page.
+   A fixed pseudo-element is used instead of background-attachment: fixed (broken on iOS Safari).
+   Dark overlay of 80% keeps body text >= 8:1 and muted text >= 4.5:1 even over the brightest pixels. */
+html { background: var(--bg); }
+body { background: transparent; }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(rgba(8,12,9,.8), rgba(8,12,9,.86)), url("../img/hall-800.webp") center / cover no-repeat, var(--bg); }
+body[data-page="home"]::before, body[data-page="education"]::before, body[data-page="contact"]::before {
+  background: linear-gradient(rgba(8,12,9,.8), rgba(8,12,9,.86)), url("../img/campus-800.webp") center 40% / cover no-repeat, var(--bg); }
+body[data-page="subjects"]::before, body[data-page="projects"]::before, body[data-page="plans"]::before {
+  background: linear-gradient(rgba(8,12,9,.8), rgba(8,12,9,.86)), url("../img/classroom-800.webp") center / cover no-repeat, var(--bg); }
+@media (min-width: 900px) {
+  body::before { background: linear-gradient(rgba(8,12,9,.8), rgba(8,12,9,.86)), url("../img/hall.webp") center / cover no-repeat, var(--bg); }
+  body[data-page="home"]::before, body[data-page="education"]::before, body[data-page="contact"]::before {
+    background: linear-gradient(rgba(8,12,9,.8), rgba(8,12,9,.86)), url("../img/campus.webp") center 40% / cover no-repeat, var(--bg); }
+  body[data-page="subjects"]::before, body[data-page="projects"]::before, body[data-page="plans"]::before {
+    background: linear-gradient(rgba(8,12,9,.8), rgba(8,12,9,.86)), url("../img/classroom.webp") center / cover no-repeat, var(--bg); }
+}
+/* The image is now the page background, so the hero and title bands become transparent glass panels. */
+.hero, main > h1:first-child, body[data-page] main > h1:first-child { background: rgba(8,12,9,.35); }
+@media (min-width: 700px) { .hero { min-height: 420px; } }
+.card { background: rgba(22,29,23,.9); }
+.site-footer { background: rgba(8,12,9,.6); }
