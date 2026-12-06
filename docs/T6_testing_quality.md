@@ -86,6 +86,7 @@ Automated tests live in `tests/`: `check_static.py` (static checks) and `e2e_tes
 | D-14 | Lighthouse | On mobile the logo link had no accessible name (the name text was `display:none`) | Name text is visually hidden instead of removed | Fixed |
 | D-15 | DT-04 (deployed) | Live tests: our CSP blocked Playwright's `eval`, and the language JSON arrives ~0.3 s later than locally | Test browser uses `bypass_csp`; tests wait for the requested `lang` | Fixed (tests only) |
 | D-16 | MT-03 (manual, deployed) | GitHub links to Pharmacy_IS and Qazaqsha returned 404: they are private team repositories | Cards now say "private team repository"; one link to my public GitHub profile; AC-05 updated | Fixed |
+| D-17 | TC-03/04/05/14/16 after redesign | New uppercase headings (`text-transform`) changed `innerText`, so text comparisons failed | Tests compare `textContent` (the real text) instead | Fixed (tests only) |
 | L-02 | MT-02 (phone) | The HTTP→HTTPS redirect only happens after InfinityFree's JavaScript browser check, so a phone browser that opens `http://` from history or an in-app browser can stay on HTTP | Link and documents always use `https://damir.infy.click/` | Hosting limitation |
 | L-01 | curl on the host | InfinityFree answers non-browser clients with a JavaScript "browser check" page, so `curl` cannot see headers or the HTTP→HTTPS redirect | Checked in a real browser instead | Hosting limitation |
 

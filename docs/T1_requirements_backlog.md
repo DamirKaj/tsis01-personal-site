@@ -160,4 +160,4 @@ Estimates in story points (SP): 1 ≈ 30 min, 2 ≈ 1 h, 3 ≈ 2 h.
 | #02 Design | | | |
 | #03 Prototype | | | |
 | #04 Quality | | | |
-| #05 Launch | | | |
+| #05 Launch | 06.12.2026 | — | New visual theme (DD-06); GitHub links to private team repositories replaced; Pharmacy_IS links to its public team repository |
