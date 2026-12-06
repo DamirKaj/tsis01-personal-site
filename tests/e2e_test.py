@@ -61,9 +61,9 @@ def t3(page):
     open_(page, "education.html", "ru")
     page.click(".lang-btn[data-lang=kk]")
     page.wait_for_function("document.documentElement.lang === 'kk'")
-    assert page.inner_text("h1") == "Білім"
+    assert page.text_content("h1").strip() == "Білім"
     assert page.title().startswith("Білім")
-    assert "Басты бет" in page.inner_text("#site-nav")
+    assert "Басты бет" in page.text_content("#site-nav").strip()
 
 @test("TC-04", "Switch to EN and RU on every main page (no untranslated heading)")
 def t4(page):
@@ -75,9 +75,9 @@ def t4(page):
             page.click(f".lang-btn[data-lang={lang}]")
             page.wait_for_function(f"document.documentElement.lang === '{lang}'")
             if p == "index.html":
-                assert page.inner_text("h1").startswith("Hi! I am" if lang == "en" else h)
+                assert page.text_content("h1").strip().startswith("Hi! I am" if lang == "en" else h)
             else:
-                assert page.inner_text("h1") == h, (p, page.inner_text("h1"))
+                assert page.text_content("h1").strip() == h, (p, page.text_content("h1").strip())
 
 @test("TC-05", "Chosen language persists after reload and across links (AC-02)")
 def t5(page):
@@ -86,7 +86,7 @@ def t5(page):
     page.wait_for_function("document.documentElement.lang === 'en'")
     page.goto(BASE + "plans.html")  # no ?lang → from localStorage
     page.wait_for_function("document.documentElement.lang === 'en'")
-    assert page.inner_text("h1") == "Plans"
+    assert page.text_content("h1").strip() == "Plans"
     href = page.get_attribute("a.brand", "href")
     assert "lang=en" in href, href
 
@@ -116,13 +116,13 @@ def t7(page):
 def t8(page):
     open_(page, "contact.html", "kk")
     page.click("#contact-form button[type=submit]")
-    assert page.inner_text("#cf-name-error").startswith("Атыңызды")
-    assert page.inner_text("#cf-email-error").startswith("Дұрыс email")
+    assert page.text_content("#cf-name-error").strip().startswith("Атыңызды")
+    assert page.text_content("#cf-email-error").strip().startswith("Дұрыс email")
     assert page.get_attribute("#cf-message", "aria-invalid") == "true"
     assert page.evaluate("document.activeElement.id") == "cf-name"
     page.click(".lang-btn[data-lang=en]")
     page.wait_for_function("document.documentElement.lang === 'en'")
-    assert page.inner_text("#cf-name-error").startswith("Enter your name")
+    assert page.text_content("#cf-name-error").strip().startswith("Enter your name")
 
 @test("TC-09", "Contact form: invalid email rejected, valid input builds mailto (AC-07)")
 def t9(page):
@@ -131,11 +131,11 @@ def t9(page):
     page.fill("#cf-email", "not-an-email")
     page.fill("#cf-message", "Hello! Testing the form.")
     page.click("#contact-form button[type=submit]")
-    assert page.inner_text("#cf-email-error").startswith("Enter a valid email")
+    assert page.text_content("#cf-email-error").strip().startswith("Enter a valid email")
     page.fill("#cf-email", "aigerim@example.com")
     page.click("#contact-form button[type=submit]")
-    assert page.inner_text("#cf-email-error") == ""
-    assert page.inner_text("#cf-status") == "Opening your email app…"
+    assert page.text_content("#cf-email-error").strip() == ""
+    assert page.text_content("#cf-status").strip() == "Opening your email app…"
 
 @test("TC-10", "XSS-safe: HTML in form input is not rendered")
 def t10(page):
@@ -181,7 +181,7 @@ def t13(page):
 @test("TC-14", "Contact page shows privacy statement and no phone number (AC-08)")
 def t14(page):
     open_(page, "contact.html", "ru")
-    txt = page.inner_text("main")
+    txt = page.text_content("main").strip()
     assert "cookies" in txt and "Конфиденциальность" in txt
     import re
     assert not re.search(r"\+7|8\s?7\d\d", txt)
@@ -197,7 +197,7 @@ def t16(page):
     page.route("**/lang/*.json", lambda route: route.fulfill(status=500, body=""))
     page.goto(BASE + "education.html?lang=en")
     page.wait_for_timeout(500)
-    assert page.inner_text("h1") == "Образование"
+    assert page.text_content("h1").strip() == "Образование"
 
 with sync_playwright() as pw:
     browser = pw.chromium.launch(channel="chrome")
